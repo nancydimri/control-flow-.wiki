@@ -99,13 +99,13 @@ If only expression is true uniqueif conditional statement will work same as the 
 **b. None of the condition is true**  
 **flow chart**  
 with else -  else block statements execute .
-without else - The complier will read all the conditional blocks and gives warning .  
+without else - The complier will read all the conditional blocks and gives warning.  
   
 **snap of unique if ** - with and without else and if
 
 
 **c. More than one condition is true**  
-Compiler read the all conditional block sequential either the expression is true or not . If the more than one conditional block is true , as the output compiler execute the statements which are inside the first true block and also gives warning.   
+The compiler read all conditional blocks sequential whether the expression is true or not.If more than one conditional block is true , as the output compiler execute the statements which are inside the first true block and also gives a warning.   
 
 
 **Uniqueif v/s if** 
@@ -118,7 +118,7 @@ Compiler read the all conditional block sequential either the expression is true
 **snap**
 
 ### 5.unique0if  
-Unique0if is same as unique if but unlike uniqueif does not report violation if none of the condition is true . unique0if is not synthesizable because it does not display warning in the output ,so the programmer can't be able to read the dead code or the error in the code properly .  
+Unique0if is the same as unique if but unlike unique if does not report a violation if none of the conditions is true. unique0if is not synthesizable because it does not display a warning in the output, so the programmer can't be able to read the dead code or the error in the code properly.  
 **Syntax**  
 `unique0if(condition)begin  `  
 `Statements;  `  
@@ -129,6 +129,53 @@ Unique0if is same as unique if but unlike uniqueif does not report violation if 
 `else if (condition) begin  `  
 `Statements;  `  
 `end  `  
+
+
+***
+
+### 6.priority if   
+priority if executes conditions sequentially. To get the clarity of working on priority if, three conditions are specified and these are -  
+**a. only one conditional expression is true**  
+ When only one condition is true, the priority if block is as same as the if else if ... block.
+`module priorityif_1;`
+`int a;`
+`byte b;`
+`int c;`
+`initial begin`
+ `$display ("The default size of a = ",$bits(a));`
+ `$display ("The default size of b = ",$bits(b));`
+ `$display ("The default size of c = ",$bits(c));`
+ `$display ("-----------------------------------");`
+ `a = 10; //assign value`
+ `b= 12;  // assign value`
+ `c=13;   // assign value`
+ `priority if (a == $bits(a))begin`
+   `$display ("Inside the priority if block");`
+   `$display ("Here , value assign to a = default size of a ");`
+ `end`
+ `else if ($bits(a)== $bits(c))begin`
+   `$display ("Inside the first else if block ");`
+   `$display ( " Default size of a = default size of c ");`
+ `end`
+ `else if (a>b)begin`
+   `$display ("Inside the second else if block ");`
+   `$display ("value of a is greater than b ");`
+ `end`
+ `$display ("-----------------------------");`
+`$display ("Out from the block ");`
+`end`
+`endmodule`
+
+
+
+
+
+
+
+
+
+
+
 
 
 
