@@ -2,7 +2,7 @@
 ## Conditional Statements  
 Conditional statements are used to check whether the statements in the blocks are executed or not. Conditional statements create the block of statements. If the expression given is -   
 **true** - Execute the set of statements in the block.  
-**false** - the statements inside that block will not be executed.
+**false** - the statements inside that block will not be executed.  
 **else** - if the expressions are false then the else block statements will execute at last. 
 
 There are different types of conditional statements. These are --  
@@ -12,17 +12,28 @@ This conditional statement is used for the basic codes where only need to make a
 **true** - execute the statements in the block.  
 **false** - will not execute the statement.  
 
-**Syntax**  
-`if(condition)begin  `
-`Statements;  `
-`end  `
+**Syntax**    
+`if(condition)begin  `  
+`Statements;  `  
+`end  `  
 
 _Note_  
 For more than one statement in conditional blocks, need to use begin end block. Statements inside the begin end block execute in a sequential manner.  
 
-**snap**  
+**Example**  - Here, the variable declare is a and value assigned to it is 10. The compiler will check the if conditional expression and condition is true a=10. So, the compiler will execute the set of statements inside the if block.     
+**Code snippet**  
+`bit [3:0]a;`   
+`initial begin`  
+    `a=10;`  
+   `$display ("Value of a = %0d",a);`  
+   `if (a==10)begin`  
+      `$display ("if expression is true , Successfully entered into the if block");`  
+      `$display ( "a is equal to 10 " );`  
+    `end`  
+     `$display("out of if block");`  
+  `end`  
 
-
+**Output snippet**  
 ***
 
 ### 2. if else 
@@ -42,11 +53,28 @@ This conditional statement has two sets of statements, one in the if block and a
 `StatementN;`  
 `end `  
   
-**snap**  
+**Example**  - Here the variable declares a is byte type(signed) and the value assigned to it is -1. If conditional expression is false as a is less than 0  
+
+`byte a;`  
+`initial begin`  
+  `a = -1;`  
+  `$display ("Assign the value of a = %0d ",a);`  
+  `$display("-------------------------------------");`  
+  `if(a>0)begin //false`  
+    `$display ("Successfully enters into if block");`  
+    `$display ("a is a positive number");`  
+    `$display ("----------------------------------");`  
+  `end`  
+  `else`  
+    `$display ("Number is negative");`  
+  `$display ("Out of if else block");`  
+`end`  
+
+ 
 
 ***
  
-###3. if else ladder  
+### 3. if else ladder  
 This conditional statement helps us to decide among multiple options or expressions. As soon as the expression becomes true, the statements inside it execute and the remaining code blocks are bypassed. If none of the expressions is true, the else block executes.   
 else block is an optional block in the ladder. It is used to avoid confusion in code.  
 **Syntax**  
@@ -71,13 +99,69 @@ else block is an optional block in the ladder. It is used to avoid confusion in 
 `StatementN;`  
 `end `  
 
-**snap** 
+**Example**  
+**without else**
+
+
+`int a,b,c;`  
+`initial begin`  
+ `a = 10;`  
+ `b = 12;`  
+ `c = 13;`  
+ `$display ("Assign the value of a = %0d , b= %0d , c =%0d  " ,a,b,c);`  
+ `$display ("------------------------------------------------------");`  
+ `if (a>b)begin`  
+   `$display ("Successfully enters into if block ");`  
+   `$display ("Value of a < b");`  
+   `$display ("----------------------------------");`  
+ `end`  
+ `else if (b<c)begin`  
+   `$display ("Successfully enters into else if block ");`  
+   `$display ("value of b<c");`  
+   `$display ("----------------------------------------------------");`  
+   `end`  
+   `else if (c<0) begin`  
+     `$display ("Successfully enters into second elseif block ");`  
+     `$display ("c is a negative number ");`  
+     `$display ("--------------------------------------------");`  
+   `end`  
+   `$display ("Out from ladder block");`  
+ `end`  
+
+
+**with else**  
+`int a , b,c ;`  
+`initial begin`  
+ `a = -12;`  
+ `b = 12;`  
+ `c = 10;`   
+ `$display ("Assign the value of a =%0d  b = %0d  c = %0d ", a,b,c);`  
+ `$display ("------------------------------------------------------");`  
+ `if (a>0) //false condition  
+ `begin`  
+ `$display ("Entered into if block ");`  
+ `$display ("a is a negative number");`  
+ `end`  
+ `else if (a==0) begin  // false condition`  
+   `$display ("Entered into first else if block ");`  
+   `$display ("a is a negative number ");`  
+ `end`  
+   `else if (b<c)begin // false condition`  
+     `$display ("Entered into second else if block ");`    
+     `$display ("b is less than c ");`   
+   `end`      
+   `else begin`    
+     `$display ("None of the condition is true in if-elseif blocks ");`    
+     `$display ("-------------------------------------------------");`   
+   `end`  
+   `$display ("Out of the conditional block ");`  
+ `end`  
 
 
 ***
 In SystemVerilog, there are three versions of a conditional statement updated. These are -  
 ### 4. unique if   
-This is the updated conditional statement. In unique if conditional statement, unlike the if-else block the compiler read all the blocks sequentially either block is true or not.  
+This is the updated conditional statement. In a unique if conditional statement, unlike the if-else block the compiler read all the blocks sequentially either block is true or not.  
 **Syntax**  
 `unique if(condition)begin  `  
 `Statements;  `  
@@ -90,11 +174,12 @@ This is the updated conditional statement. In unique if conditional statement, u
 `end  `  
  
 
-There are three possibilities to know the working of a unique if block and these are 
-**a. Only one expression is true**   
+There are three possibilities to know the working of a unique if block and these are   
+**a. Only one expression is true**     
 If only the expression is true unique if conditional statement will work the same as the basic if else block. The output will be the, set of statements inside the block which is executing.  
+    
 Example - Below example shows the three conditional blocks unique if, else if, else if. Here, there are two variables declared one is bit type and the other is int type.  
-size() is a default function of SV, use to get the size of the given variable. The size of a is 5 and b is 32 (default size if int data type ). So, the size of b is greater than a, which means unique if conditional expression is true . Then, compiler jumps from the conditional block code and does not execute other conditonal blocks (else if blocks).  
+size() is a default function of SV, use to get the size of the given variable. The size of a is 5 and b is 32 (default size if int data type ). So, the size of b is greater than a, which means unique if the conditional expression is true. Then, the compiler jumps from the conditional block code and does not execute other conditonal blocks (else if blocks).  
 
 ` bit [4:0] a;`  
  `int b ;`  
@@ -109,9 +194,9 @@ size() is a default function of SV, use to get the size of the given variable. T
  `end`  
  `else if ($size(a)>$size(b))begin //False`  
    `$display ("Inside the second else if block");`  
-   `$display ("Size of a is greater than size of b ");`  
+   `$display ("Size of a is greater than the size of b ");`  
  `end`  
- `$display ("Out from conditional block ");`  
+ `$display ("Out from conditional block ");`    
 `end`  
 
 **output snap**
@@ -128,7 +213,9 @@ size() is a default function of SV, use to get the size of the given variable. T
 **b. None of the conditions is true**  
 **flow chart**  
 with else -  else block statements execute.  
-Example - Below example s
+Example - Below example shows the execution of a set of statements inside the else block.  
+Here, the variable is money, and the value assigned to the variable is 900. First conditional statements unique if will be false because money is less than 1000 . Then, the compiler will check the else if condition and again condition becomes false. Then, the compiler at last will execute the else block.   
+The output will be the set of statements inside the else block.    
 
 
 `int  money;`  
@@ -136,11 +223,11 @@ Example - Below example s
   `money = 900;`  
 `$display ("Money in account  = %0d",money);`  
 `$display ("------------------------");`  
-`unique if (money>1000)begin`  
+`unique if (money>1000)begin //false`  
   `$display ("Inside the unique if block ");`  
   `$display ("can withdraw money  ");`  
 `end`  
-`else if (money==0)begin`  
+`else if (money==0)begin //false`  
   `$display ("Inside the first else if block ");`  
   `$display ("Account block .");`  
 `end`  
@@ -154,9 +241,11 @@ Example - Below example s
 
 
 **without else** - The compiler will read all the conditional blocks and gives a warning.  
- Example -  Below example has 
-`bit [3:0] a;`  
-`initial begin`  
+ Example -  Below example shows execute of code with the else block.    
+Here, the variable is a and the value assigned to it is 13. Now, the compiler will check the condition sequentially. First, the unique if conditional expression will be checked. As  (a %2) is not equal to 0 so, this conditional expression becomes false. Then, the compiler will go to first else if block and as (a>2) again the conditional expression becomes false. Then, the compiler will check for the next else if block and as a is not equal to 13 again condition becomes false. At last, compiler will jump from the conditional block and executes the statements outside the conditional blocks.   
+**code**           
+
+`initial begin` 
   `a =13;`  
   `$display ("The value of a = %0d", a);`  
   `$display ("------------------------");`  
@@ -172,16 +261,17 @@ Example - Below example s
   `$display ("Inside the second else if block ");`  
   `$display ("a is not equal to 13 ");`     
 `end`  
-`$display ("Out of the conditional block ");`  
+`$display ("Out of the conditional block ");`    
 
 `end`  
 
-  
-**snap of unique if ** - with and without else and if
+  **output snap**
 
 
 **c. More than one condition is true**  
-The compiler read all conditional blocks sequential whether the expression is true or not. If more than one conditional block is true, the output compiler executes the statements which are inside the first true block and also gives a warning.   
+The compiler read all conditional blocks sequential whether the expression is true or not. If more than one conditional block is valid, the output compiler executes the statements which are inside the first valid block. The output will be the set of statements inside the first true conditional block that also gives a warning.  
+**Example** - Here the variable declaration is "a" and value assigned to it is 12. The compiler will check the first condition, as (a%2==0) is true and then the compiler will execute the unique if conditional block statements. But, here the compiler task is not finished yet. The compiler will go to the next conditional blocks and will check the conditional expression. As both else if conditional statement is true because a >0 and a = 12. After that, the compiler will come out from the conditional blocks and executes the statements from the conditional block.  
+The output will be the set of statements of unique if block and one warning is also there .           
 
 `bit [3:0] a;`  
 `initial begin`  
@@ -205,6 +295,9 @@ The compiler read all conditional blocks sequential whether the expression is tr
 
 `end`    
  
+**Output snap**  
+
+
 
 **Uniqueif v/s if** 
 |S.No|uniqueif|if|
@@ -228,11 +321,37 @@ Unique0if is the same as unique if but unlike unique if does not report a violat
 `Statements;  `  
 `end  `  
 
+**Example** - Below example show the working of unique if condition.  
+Here, the variable declared is age and value assigned to it is 17. The compiler will check all the conditional expression and as we can see all the conditional expression is false. So, as the output, after simulation, there will be a set of statements which are out from the conditional block.   
+
+
+`int  age ;`  
+`initial begin`  
+  `age = 17;`  
+  `$display ("The age of the person = %0d ",age);`  
+  `$display ("----------------------------------");`  
+`unique0 if(age >18)begin // false`  
+    `$display ("Inside the unique 0 if block ");`  
+    `$display ("Eligible for voting");`  
+  `end`  
+  `else if(age>30) begin //false`  
+    `$display ("Inside the first else if block ");`  
+    `$display ("Eligible as candidate for PM election in India ");`  
+  `end`  
+  `else if(age ==10)begin // false`  
+    `$display ("Inside the second else if block ");`  
+    `$display ("Wait for 8 years more. ");`    
+`end`  
+`$display ("Out from the conditional block ");`  
+
+`end`  
+
+**output snap**
 
 ***
 
 ### 6.priority if   
-priority if executes conditions sequentially. 
+priority if executes conditions sequentially. It is also the same as if-else conditional statement but there are some differences. Below explanation will give a clear picture of how the priority if block work.
 **Syntax**  
 `priority if (cond_expression)begin  `  
 `Statements;  `  
@@ -251,48 +370,130 @@ priority if executes conditions sequentially.
 
 
 
-To get the clarity of working on priority if, three conditions are specified and these are -  
-**a. only one conditional expression is true**  
- When only one condition is true, the priority if block is as same as the if else if ... block.
-`module priorityif_1;`
-`int a;`
-`byte b;`
-`int c;`
-`initial begin`
- `$display ("The default size of a = ",$bits(a));`
- `$display ("The default size of b = ",$bits(b));`
- `$display ("The default size of c = ",$bits(c));`
- `$display ("-----------------------------------");`
- `a = 10; //assign value`
- `b= 12;  // assign value`
- `c=13;   // assign value`
- `priority if (a == $bits(a))begin`
-   `$display ("Inside the priority if block");`
-   `$display ("Here , value assign to a = default size of a ");`
- `end`
- `else if ($bits(a)== $bits(c))begin`
-   `$display ("Inside the first else if block ");`
-   `$display ( " Default size of a = default size of c ");`
- `end`
- `else if (a>b)begin`
-   `$display ("Inside the second else if block ");`
-   `$display ("value of a is greater than b ");`
- `end`
- `$display ("-----------------------------");`
-`$display ("Out from the block ");`
-`end`
-`endmodule`
+To get the clarity of working on priority if, three conditions are specified and these are -    
+**a. only one conditional expression is true**   
+ When only one condition is true, the priority if block is as same as the if else if ... block.  
+
+**Example**  
+Here, there are three variables declared a,b, and c. The default size of the int data type is 32 bits and the byte is 8 bits. $bit() is the default function of System Verilog which will give the size of the variable. The value assign to a=10 ,b=12 and c =13. First, the priority if the block expression is false because the value of a is not equal to the size of a (12 != 32) and then the compiler will check the next statement. The first else if the condition is true because both a and c are of the same data type.  
+As the output, the execution of statements inside the first else if block.  
+It is just the same as the if else if block.  
+**Code**    
+   
+`int a;`  
+`byte b;`  
+`int c;`  
+`initial begin`  
+ `$display ("The default size of a = ",$bits(a));`  
+ `$display ("The default size of b = ",$bits(b));`  
+ `$display ("The default size of c = ",$bits(c));`  
+ `$display ("-----------------------------------");`  
+ `a = 10; //assign value`  
+ `b= 12;  // assign value`  
+ `c=13;   // assign value`  
+ `priority if (a == $bits(a))begin //false`  
+   `$display ("Inside the priority if block");`  
+   `$display ("Here , value assign to a = default size of a ");`  
+  `end` 
+ `else if ($bits(a)== $bits(c))begin //true`  
+   `$display ("Inside the first else if block ");`  
+   `$display ( " Default size of a = default size of c ");`  
+ `end`  
+ `else if (a>b)begin //false`  
+   `$display ("Inside the second else if block ");`  
+   `$display ("value of a is greater than b ");`  
+ `end`  
+ `$display ("-----------------------------");`  
+`$display ("Out from the block ");`  
+`end`  
+
+**Output snap**  
 
 
+**b. More than one conditional expression is true**  
+The compiler will check the conditional expression sequentially. It will execute all the statements and after simulation, the output will be a set of statements inside the first true conditional block with no warning.  
+**Example** - Here, the variable is a,b and c and value assigned to it is 10,20 and 30. We can see the first conditional expression a>b is false. Then, the compiler will check the next block. First and second else if block both have true conditional expression. But, the compiler only checks the first true expression, executes it and comes out from the conditional block. The output will be the set of statements inside the first true else if block with no warning.  
+**Code** 
 
 
+`int a,b,c;`  
+`initial begin`  
+  `a = 10;`  
+  `b =20;`  
+  `c = 30;`  
+`$display ( "The value of a =%0d  b = %0d  c = %0d ", a,b,c);`  
+`$display ("-----------------------------------------------");`  
+`priority if (a>b)begin //false`  
+  `$display ("Inside the priority if block ");`  
+  `$display (" a <b");`  
+`end`  
+`else if ( b <c )begin //true`  
+  `$display ("Inside the first else if block");`  
+  `$display ("b<c");`  
+`end`  
+`else if (a <c )begin //true`  
+  `$display ("Inside the second else if block ");`  
+  `$display ( "a < c ");`  
+`end`  
+`$display ("Out from the conditional block ");`  
+`end`  
 
+**output snap** 
 
+**c.none of the condition is true**  
 
+**c1. without else**  
+When none of the conditional expressions is true, the compiler will come out from the conditional blocks and execute the statements which are out from the conditional blocks.  
+**Example** - Here, there are three conditional expressions. The compiler checks the conditional expression because all are false. Then, the output will be the set of statements out from the block.    
 
+`int bill;`  
+`initial begin`  
+  `bill = 6000; // assign the value`  
+  `$display ("Total bill = %0d",bill);`  
+  `$display ("------------------------");`  
+  `priority if (bill < 1000)begin // false`  
+    `$display ("Inside the priority if ");`  
+    `$display ("No discount");`  
+  `end`  
+  `else if (bill ==8000)begin //false`  
+    `$display ("Inside the first else if block ");`  
+    `$display ("10% discount available ");`  
+  `end`  
+  `else if (bill >8000)begin // false`  
+    `$display ("Inside the second else if block ");`  
+    `$display ("15% discount available");`  
+  `end`  
+`$display ("Out from the conditional block");`  
+`$display ("Do more shopping for more discount ......");`  
 
+`end`  
 
+**c2.with else**  
+When none of the conditional expressions is true by default compiler to execute the statements which are inside the else block.  
+**Example** - In the below example, all the conditional expression is false and then compiler will execute the statements inside the else block.    
 
+`int bill;`  
+`initial begin`  
+  `bill = 6000; // assign the value`  
+  `$display ("Total bill = %0d",bill);`  
+  `$display ("------------------------");`  
+  `priority if (bill < 1000)begin // false`  
+    `$display ("Inside the priority if ");`  
+    `$display ("No discount");`  
+  `end`  
+  `else if (bill ==8000)begin //false`  
+    `$display ("Inside the first else if block ");`  
+    `$display ("10 percent  discount available ");`  
+  `end`  
+  `else if (bill >8000)begin // false`  
+    `$display ("Inside the second else if block ");`  
+    `$display ("15 percent discount available");`  
+  `end`  
+  `else begin`  
+    `$display ("Inside the else block ");`  
+    `$display ("5 percent discount available ");`  
+  `end`  
+  `$display ("Out from the conditional block");`  
+  `$display ("Do more shopping for more discount ......");`  
 
-
-
+`end`  
